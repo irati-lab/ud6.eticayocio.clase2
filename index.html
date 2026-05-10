@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UD6: Ética en el Ocio | 2026</title>
+    <!-- Tailwind CSS para el diseño rápido y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#4f46e5',
+                        secondary: '#10b981',
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f0f4f8;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .timer-ring {
+            transition: stroke-dashoffset 1s linear;
+        }
+        .card-semaforo {
+            transition: all 0.3s ease;
+        }
+        .card-semaforo.classified {
+            transform: scale(0.95);
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="text-dark min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <div class="bg-primary text-white p-2 rounded-lg">
+                        <i class="fa-solid fa-gamepad text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-2xl text-primary leading-tight">Ética en el Ocio</h1>
+                        <span class="text-sm font-semibold text-gray-500">UD6 - Curso 2026</span>
+                    </div>
+                </div>
+                
+                <!-- Navigation Tabs -->
+                <nav class="flex space-x-2">
+                    <button onclick="switchTab('inicio')" id="btn-inicio" class="nav-btn px-4 py-2 rounded-md font-semibold bg-primary text-white transition-colors">
+                        <i class="fa-solid fa-house mr-2"></i>Inicio
+                    </button>
+                    <button onclick="switchTab('pasillo')" id="btn-pasillo" class="nav-btn px-4 py-2 rounded-md font-semibold text-gray-600 hover:bg-gray-100 transition-colors">
+                        1. El Pasillo
+                    </button>
+                    <button onclick="switchTab('semaforo')" id="btn-semaforo" class="nav-btn px-4 py-2 rounded-md font-semibold text-gray-600 hover:bg-gray-100 transition-colors">
+                        2. El Semáforo
+                    </button>
+                    <button onclick="switchTab('decalogo')" id="btn-decalogo" class="nav-btn px-4 py-2 rounded-md font-semibold text-gray-600 hover:bg-gray-100 transition-colors">
+                        3. Decálogo
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow w-full max-w-6xl mx-auto p-6 mt-4">
+
+        <!-- TAB: INICIO -->
+        <section id="inicio" class="tab-content active bg-white rounded-2xl shadow-lg p-10 text-center">
+            <div class="inline-block bg-indigo-100 text-indigo-800 px-4 py-1 rounded-full font-bold mb-6 tracking-wide">
+                SESIÓN PRÁCTICA
+            </div>
+            <h2 class="text-5xl font-extrabold mb-6 text-dark">El impacto de nuestras decisiones</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-10 leading-relaxed">
+                Hoy vamos a pasar de la teoría a la acción. Exploraremos cómo nuestras formas de divertirnos y consumir ocio afectan a los demás, al planeta y a nosotros mismos.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-10">
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                    <i class="fa-solid fa-people-arrows text-4xl text-primary mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Debate Rápido</h3>
+                    <p class="text-gray-500">Agilidad mental y argumentación en "El Pasillo".</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                    <i class="fa-solid fa-traffic-light text-4xl text-yellow-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Clasificación</h3>
+                    <p class="text-gray-500">Identificación visual de dilemas con el "Semáforo".</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                    <i class="fa-solid fa-palette text-4xl text-secondary mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Creación</h3>
+                    <p class="text-gray-500">Trabajo en equipo inclusivo para nuestro Decálogo.</p>
+                </div>
+            </div>
+            <button onclick="switchTab('pasillo')" class="mt-12 bg-primary hover:bg-indigo-700 text-white font-bold py-4 px-10 rounded-full text-xl shadow-lg transform transition hover:scale-105">
+                ¡Empezar la Clase! <i class="fa-solid fa-arrow-right ml-2"></i>
+            </button>
+        </section>
+
+        <!-- TAB: EL PASILLO ÉTICO -->
+        <section id="pasillo" class="tab-content bg-white rounded-2xl shadow-lg p-10">
+            <div class="flex justify-between items-center mb-8 border-b pb-4">
+                <div>
+                    <h2 class="text-4xl font-extrabold text-primary"><i class="fa-solid fa-people-arrows mr-3"></i>1. El Pasillo Ético</h2>
+                    <p class="text-gray-500 text-lg mt-2">Poneos frente a frente. 30 segundos por turno para dar vuestro argumento.</p>
+                </div>
+                <div class="flex gap-2">
+                     <span class="bg-green-100 text-green-800 px-3 py-1 rounded-md text-sm font-bold flex items-center"><i class="fa-solid fa-gavel mr-2"></i>Rol DUA: Jueces Visuales listos</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-10 items-center">
+                <!-- Panel de Dilema -->
+                <div class="flex-grow bg-indigo-50 border-2 border-indigo-100 rounded-2xl p-10 w-full text-center min-h-[300px] flex flex-col justify-center relative">
+                    <div class="absolute top-4 left-4 text-indigo-200 text-6xl"><i class="fa-solid fa-quote-left"></i></div>
+                    <h3 id="dilema-text" class="text-3xl font-bold text-gray-800 leading-tight z-10">Pulsa el botón para generar el primer dilema...</h3>
+                    
+                    <button onclick="generarDilema()" class="mt-8 mx-auto bg-white border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold py-3 px-6 rounded-full transition-all text-lg w-max">
+                        <i class="fa-solid fa-shuffle mr-2"></i> Generar Dilema
+                    </button>
+                </div>
+
+                <!-- Temporizador -->
+                <div class="w-full md:w-1/3 flex flex-col items-center">
+                    <div class="relative w-64 h-64 flex items-center justify-center">
+                        <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" fill="none" stroke="#e2e8f0" stroke-width="8"></circle>
+                            <circle id="pasillo-circle" cx="50" cy="50" r="45" fill="none" stroke="#4f46e5" stroke-width="8" stroke-dasharray="283" stroke-dashoffset="0" class="timer-ring"></circle>
+                        </svg>
+                        <div class="absolute flex flex-col items-center">
+                            <span id="pasillo-time" class="text-6xl font-black text-dark">30</span>
+                            <span class="text-gray-500 font-bold uppercase text-sm mt-1">Segundos</span>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 mt-6">
+                        <button onclick="startTimer('pasillo', 30)" class="bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg text-xl">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                        <button onclick="pauseTimer('pasillo')" class="bg-yellow-500 hover:bg-yellow-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg text-xl">
+                            <i class="fa-solid fa-pause"></i>
+                        </button>
+                        <button onclick="resetTimer('pasillo', 30)" class="bg-gray-200 hover:bg-gray-300 text-gray-700 w-14 h-14 rounded-full flex items-center justify-center shadow-lg text-xl">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: EL SEMÁFORO -->
+        <section id="semaforo" class="tab-content bg-white rounded-2xl shadow-lg p-10">
+             <div class="flex justify-between items-center mb-8 border-b pb-4">
+                <div>
+                    <h2 class="text-4xl font-extrabold text-dark"><i class="fa-solid fa-traffic-light mr-3 text-yellow-500"></i>2. El Semáforo del Ocio</h2>
+                    <p class="text-gray-500 text-lg mt-2">Leed la situación, debatid en clase y votad la opción de la mayoría. ¿Acertaréis?</p>
+                </div>
+            </div>
+
+            <!-- Interfaz del Semáforo Interactivo -->
+            <div class="flex flex-col items-center">
+                
+                <!-- Tarjeta a clasificar -->
+                <div id="semaforo-card" class="bg-white border-4 border-gray-200 shadow-xl rounded-2xl p-8 max-w-3xl w-full text-center mb-10 card-semaforo relative overflow-hidden">
+                    <div id="semaforo-icon" class="text-6xl text-gray-400 mb-6 transition-all duration-500"><i class="fa-solid fa-users-viewfinder"></i></div>
+                    <h3 id="semaforo-text" class="text-3xl font-bold text-gray-800 mb-6">¿Estáis listos para juzgar estas situaciones de ocio?</h3>
+                    
+                    <!-- Botón Empezar (Se oculta al jugar) -->
+                    <button id="btn-empezar-semaforo" onclick="iniciarSemaforo()" class="bg-primary hover:bg-indigo-700 text-white font-bold py-4 px-10 rounded-full text-xl shadow-lg transition-transform hover:scale-105 inline-block">
+                        <i class="fa-solid fa-play mr-2"></i> Empezar Juego
+                    </button>
+
+                    <!-- Caja de Feedback (Oculta hasta que votan) -->
+                    <div id="semaforo-feedback" class="hidden mt-6 p-6 rounded-xl text-left border-2 animate-[fadeIn_0.5s_ease-out]">
+                        <h4 id="feedback-title" class="font-black text-2xl mb-2 flex items-center gap-2"></h4>
+                        <p id="feedback-text" class="text-lg font-medium mb-6"></p>
+                        <button onclick="siguienteSemaforo()" class="w-full bg-dark hover:bg-gray-800 text-white font-bold py-3 px-6 rounded-xl transition-colors text-lg">
+                            Siguiente Situación <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Botones Semáforo (Ocultos al inicio) -->
+                <div id="semaforo-botones" class="hidden flex gap-6 w-full max-w-3xl opacity-0 transition-opacity duration-500">
+                    <button onclick="clasificarSemaforo('verde')" class="flex-1 bg-green-50 hover:bg-green-500 hover:text-white border-2 border-green-500 text-green-700 rounded-2xl py-6 flex flex-col items-center transition-all group shadow-md hover:shadow-xl transform hover:-translate-y-1">
+                        <div class="w-16 h-16 rounded-full bg-green-500 text-white flex items-center justify-center text-3xl mb-3 shadow-inner shadow-green-700 group-hover:scale-110 transition-transform">✓</div>
+                        <span class="font-bold text-xl">Voto: Ético</span>
+                    </button>
+                    <button onclick="clasificarSemaforo('amarillo')" class="flex-1 bg-yellow-50 hover:bg-yellow-400 hover:text-white border-2 border-yellow-400 text-yellow-700 rounded-2xl py-6 flex flex-col items-center transition-all group shadow-md hover:shadow-xl transform hover:-translate-y-1">
+                        <div class="w-16 h-16 rounded-full bg-yellow-400 text-white flex items-center justify-center text-3xl mb-3 shadow-inner shadow-yellow-600 group-hover:scale-110 transition-transform">?</div>
+                        <span class="font-bold text-xl">Voto: Dudoso</span>
+                    </button>
+                    <button onclick="clasificarSemaforo('rojo')" class="flex-1 bg-red-50 hover:bg-red-500 hover:text-white border-2 border-red-500 text-red-700 rounded-2xl py-6 flex flex-col items-center transition-all group shadow-md hover:shadow-xl transform hover:-translate-y-1">
+                        <div class="w-16 h-16 rounded-full bg-red-500 text-white flex items-center justify-center text-3xl mb-3 shadow-inner shadow-red-700 group-hover:scale-110 transition-transform">✗</div>
+                        <span class="font-bold text-xl">Voto: No Ético</span>
+                    </button>
+                </div>
+
+                <div class="mt-8 flex justify-between w-full max-w-3xl">
+                    <span id="semaforo-counter" class="text-gray-500 font-bold bg-white px-4 py-1 rounded-full shadow-sm">Situaciones: 0 / 10</span>
+                    <button onclick="resetSemaforoTotal()" class="text-primary font-bold hover:underline"><i class="fa-solid fa-rotate-right mr-1"></i> Reiniciar Actividad</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: DECÁLOGO VISUAL -->
+        <section id="decalogo" class="tab-content bg-white rounded-2xl shadow-lg p-10">
+            <div class="flex justify-between items-center mb-8 border-b pb-4">
+                <div>
+                    <h2 class="text-4xl font-extrabold text-secondary"><i class="fa-solid fa-palette mr-3"></i>3. Decálogo Visual en Cartulina</h2>
+                    <p class="text-gray-500 text-lg mt-2">Trabajo en equipo: Cread 3 "Reglas de Oro" usando pictogramas (dibujos sencillos) y muy pocas palabras.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- Instrucciones y Ejemplos -->
+                <div class="flex flex-col gap-6">
+                    <div class="bg-green-50 rounded-xl p-6 border border-green-200">
+                        <h3 class="text-xl font-bold text-green-800 mb-4"><i class="fa-solid fa-list-check mr-2"></i> Roles del Equipo</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start"><i class="fa-solid fa-magnifying-glass text-green-600 mt-1 mr-3"></i> <strong>Buscador:</strong> Piensa la idea y busca imágenes/pictogramas de referencia.</li>
+                            <li class="flex items-start"><i class="fa-solid fa-pen-ruler text-green-600 mt-1 mr-3"></i> <strong>Diseñador:</strong> Dibuja, recorta y organiza la cartulina.</li>
+                            <li class="flex items-start"><i class="fa-solid fa-comment-dots text-green-600 mt-1 mr-3"></i> <strong>Sintetizador:</strong> Elige la única palabra o frase corta que acompañará al dibujo.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-blue-50 rounded-xl p-6 border border-blue-200">
+                        <h3 class="text-xl font-bold text-blue-800 mb-3"><i class="fa-solid fa-lightbulb text-yellow-500 mr-2"></i> Ejemplos de Reglas y Pictogramas:</h3>
+                        <ul class="space-y-3 text-blue-900 text-sm">
+                            <li><strong>"Ocio sin pantallas":</strong> Dibujo de un móvil tachado 🚫📱.</li>
+                            <li><strong>"Respeta la naturaleza":</strong> Un árbol y una papelera 🌳🗑️.</li>
+                            <li><strong>"Juego limpio":</strong> Un apretón de manos 🤝.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Recordatorio:</h3>
+                        <p class="text-gray-600">Hoy haremos el <strong>diseño y el boceto principal</strong>. Si no da tiempo, no pasa nada: <strong>el próximo día terminaremos las cartulinas en clase y haremos una gran votación</strong> para elegir el Decálogo definitivo de la clase.</p>
+                    </div>
+                </div>
+
+                <!-- Temporizador Grupos -->
+                <div class="bg-dark text-white rounded-2xl p-10 flex flex-col items-center justify-center shadow-inner relative overflow-hidden">
+                    <div class="absolute opacity-10 -right-10 -bottom-10 text-[200px]"><i class="fa-solid fa-clock"></i></div>
+                    <h3 class="text-2xl font-bold mb-2 relative z-10 text-gray-300">Tiempo de Diseño en Clase</h3>
+                    <p class="text-gray-400 mb-6 relative z-10 text-center text-sm">Organizad el trabajo y empezad la cartulina.</p>
+                    
+                    <div class="text-8xl font-black tabular-nums tracking-tight relative z-10 mb-8 font-mono" id="decalogo-time">
+                        15:00
+                    </div>
+                    
+                    <div class="flex gap-4 relative z-10">
+                        <button onclick="startGroupTimer()" class="bg-secondary hover:bg-green-500 text-white px-6 py-3 rounded-lg font-bold flex items-center shadow-lg text-lg transition-colors">
+                            <i class="fa-solid fa-play mr-2"></i> Iniciar
+                        </button>
+                        <button onclick="pauseGroupTimer()" class="bg-yellow-500 hover:bg-yellow-400 text-white px-6 py-3 rounded-lg font-bold flex items-center shadow-lg text-lg transition-colors">
+                            <i class="fa-solid fa-pause mr-2"></i> Pausa
+                        </button>
+                        <button onclick="resetGroupTimer()" class="bg-gray-600 hover:bg-gray-500 text-white px-6 py-3 rounded-lg font-bold flex items-center shadow-lg text-lg transition-colors">
+                            <i class="fa-solid fa-rotate-left mr-2"></i> Reiniciar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-6 text-gray-500 text-sm mt-auto">
+        &copy; 2026 UD6 Diseño Universal para el Aprendizaje - Interfaz Educativa Interactiva
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- 1. TAB NAVIGATION LOGIC ---
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+
+            // Update Nav Buttons styling
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-white');
+                btn.classList.add('text-gray-600', 'hover:bg-gray-100');
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('text-gray-600', 'hover:bg-gray-100');
+            activeBtn.classList.add('bg-primary', 'text-white');
+        }
+
+
+        // --- 2. PASILLO ÉTICO LOGIC ---
+        const dilemasOriginales = [
+            "Comprar ropa de marca que sabes que está fabricada en condiciones de explotación laboral.",
+            "Jugar 8 horas seguidas a videojuegos online ignorando a tu familia en casa.",
+            "Descargar películas y música pirateada porque las suscripciones te parecen caras.",
+            "Pagar por ir a un espectáculo (circo o acuario) donde se utilizan animales exóticos.",
+            "Grabar a alguien en la calle para hacer un reto de TikTok sin pedirle permiso.",
+            "Usar bots o trampas en un juego online competitivo para subir de rango más rápido.",
+            "Comprar la entrada para un festival de música masivo que sabes que daña gravemente un entorno natural protegido.",
+            "Pagar un pase VIP exageradamente caro en un parque de atracciones para saltarte la cola mientras otros esperan al sol.",
+            "Viajar como turista a un país pobre y regatear de forma agresiva a los artesanos locales por un souvenir.",
+            "Insultar y acosar en redes sociales a un creador porque no te ha gustado el final de su serie o videojuego."
+        ];
+
+        // Copia de los dilemas para ir eliminándolos conforme salen
+        let dilemasDisponibles = [...dilemasOriginales];
+
+        function generarDilema() {
+            const textElement = document.getElementById('dilema-text');
+            // Simple animation effect
+            textElement.style.opacity = 0;
+            
+            setTimeout(() => {
+                // Comprobar si nos hemos quedado sin dilemas
+                if (dilemasDisponibles.length === 0) {
+                    textElement.innerText = "¡Habéis debatido todos los dilemas! Haz clic otra vez para volver a empezar.";
+                    dilemasDisponibles = [...dilemasOriginales]; // Reiniciamos la lista
+                    textElement.style.opacity = 1;
+                    return; // Salimos de la función sin iniciar el temporizador aún
+                }
+
+                // Elegir un dilema aleatorio de los que quedan disponibles
+                const randomIndex = Math.floor(Math.random() * dilemasDisponibles.length);
+                const dilemaElegido = dilemasDisponibles[randomIndex];
+                
+                // Eliminar el dilema elegido de la lista de disponibles (para que no se repita)
+                dilemasDisponibles.splice(randomIndex, 1);
+
+                // Mostrar el dilema
+                textElement.innerText = dilemaElegido;
+                textElement.style.opacity = 1;
+                resetTimer('pasillo', 30); // Reset timer when new dilemma loads
+            }, 200);
+        }
+
+        // Circular Timer Logic for Pasillo
+        let pasilloTimer;
+        let pasilloTimeLeft = 30;
+        const totalDash = 283; // 2 * pi * 45
+
+        function updateCircle(timeLeft, totalTime) {
+            const circle = document.getElementById('pasillo-circle');
+            const offset = totalDash - (timeLeft / totalTime) * totalDash;
+            circle.style.strokeDashoffset = offset;
+            
+            // Color change based on time
+            if(timeLeft <= 5) circle.style.stroke = "#ef4444"; // red
+            else if(timeLeft <= 15) circle.style.stroke = "#f59e0b"; // yellow
+            else circle.style.stroke = "#4f46e5"; // indigo primary
+        }
+
+        function startTimer(type, totalTime) {
+            if (pasilloTimer) clearInterval(pasilloTimer);
+            pasilloTimer = setInterval(() => {
+                if (pasilloTimeLeft > 0) {
+                    pasilloTimeLeft--;
+                    document.getElementById('pasillo-time').innerText = pasilloTimeLeft;
+                    updateCircle(pasilloTimeLeft, totalTime);
+                } else {
+                    clearInterval(pasilloTimer);
+                    // Play sound or visual effect here
+                    document.getElementById('pasillo-time').innerText = "¡CAMBIO!";
+                    document.getElementById('pasillo-time').classList.add("text-red-500", "text-4xl");
+                }
+            }, 1000);
+        }
+
+        function pauseTimer(type) {
+            clearInterval(pasilloTimer);
+        }
+
+        function resetTimer(type, totalTime) {
+            clearInterval(pasilloTimer);
+            pasilloTimeLeft = totalTime;
+            const timeDisplay = document.getElementById('pasillo-time');
+            timeDisplay.innerText = totalTime;
+            timeDisplay.classList.remove("text-red-500", "text-4xl");
+            timeDisplay.classList.add("text-6xl");
+            updateCircle(totalTime, totalTime);
+        }
+
+
+        // --- 3. SEMÁFORO LOGIC ---
+        const situacionesSemaforo = [
+            { 
+                text: "Hacer senderismo respetando los caminos marcados y recogiendo tu basura.", 
+                icon: "fa-person-hiking", 
+                respuesta: "verde",
+                explicacion: "¡Cuidar el entorno es clave! Nuestro ocio no debe dejar una huella negativa en la naturaleza."
+            },
+            { 
+                text: "Comprar entradas de reventa al triple de su precio a través de una web no oficial.", 
+                icon: "fa-ticket", 
+                respuesta: "rojo",
+                explicacion: "Fomentar la especulación perjudica a otros fans y enriquece a mafias que bloquean el acceso a la cultura."
+            },
+            { 
+                text: "Jugar a un juego de móvil 'gratis' que te presiona constantemente para comprar 'cajas de botín' sin saber qué tocan.", 
+                icon: "fa-mobile-screen", 
+                respuesta: "amarillo",
+                explicacion: "Es dudoso. Aunque tú decides si pagas, estas mecánicas imitan a las tragaperras y buscan crear adicción, lo cual es éticamente cuestionable."
+            },
+            { 
+                text: "Acosar o insultar al equipo rival desde la grada porque han ganado el partido escolar.", 
+                icon: "fa-bullhorn", 
+                respuesta: "rojo",
+                explicacion: "El deporte es ocio y competición sana. El insulto genera violencia y anula por completo el compañerismo."
+            },
+            { 
+                text: "Organizar un torneo de ajedrez en el parque de tu barrio abierto a todas las edades.", 
+                icon: "fa-chess-knight", 
+                respuesta: "verde",
+                explicacion: "¡Perfecto! Promueve la comunidad, la inclusión y el uso responsable y gratuito del espacio público."
+            },
+            { 
+                text: "Pagar en tus vacaciones para hacerte un selfie acariciando a un tigre sedado o montando en elefante.", 
+                icon: "fa-paw", 
+                respuesta: "rojo",
+                explicacion: "El turismo con animales salvajes en cautividad suele esconder maltrato, estrés y condiciones de vida pésimas para los animales."
+            },
+            { 
+                text: "Asistir a un 'Repair Cafe' o taller vecinal para aprender a arreglar tu bicicleta en lugar de tirarla y comprar otra.", 
+                icon: "fa-bicycle", 
+                respuesta: "verde",
+                explicacion: "¡Genial! Alargas la vida de los productos, reduces residuos (economía circular) y aprendes a ser autosuficiente."
+            },
+            { 
+                text: "Compartir un vídeo viral en un grupo de WhatsApp donde la gente se burla de alguien que se ha caído en la calle.", 
+                icon: "fa-share-nodes", 
+                respuesta: "rojo",
+                explicacion: "Difundir contenido que humilla a otros es una forma de acoso y vulnera la privacidad de las personas para nuestro entretenimiento."
+            },
+            { 
+                text: "Compartir tu contraseña de una plataforma de películas con un amigo que está pasando por una mala racha económica.", 
+                icon: "fa-tv", 
+                respuesta: "amarillo",
+                explicacion: "¡Gran dilema! Incumples las normas de la empresa (es ilegal), pero lo haces por solidaridad. ¿El fin justifica los medios?"
+            },
+            { 
+                text: "Quedar con tus amigos en la pequeña cafetería de tu barrio en lugar de ir siempre a la gran cadena multinacional.", 
+                icon: "fa-mug-hot", 
+                respuesta: "verde",
+                explicacion: "¡Muy ético! Apoyas el comercio local, mantienes vivo tu entorno y fomentas una economía más cercana y justa."
+            }
+        ];
+
+        let currentSituacion = -1; // -1 significa que no ha empezado
+
+        function iniciarSemaforo() {
+            document.getElementById('btn-empezar-semaforo').classList.add('hidden');
+            const botones = document.getElementById('semaforo-botones');
+            botones.classList.remove('hidden');
+            
+            // Pequeño delay para la animación de opacidad
+            setTimeout(() => {
+                botones.classList.remove('opacity-0');
+            }, 50);
+
+            currentSituacion = 0;
+            mostrarSituacionActual();
+        }
+
+        function resetSemaforoTotal() {
+            currentSituacion = -1;
+            document.getElementById('btn-empezar-semaforo').classList.remove('hidden');
+            document.getElementById('semaforo-botones').classList.add('hidden', 'opacity-0');
+            document.getElementById('semaforo-feedback').classList.add('hidden');
+            
+            document.getElementById('semaforo-text').innerText = "¿Estáis listos para juzgar estas situaciones de ocio?";
+            document.getElementById('semaforo-icon').innerHTML = `<i class="fa-solid fa-users-viewfinder"></i>`;
+            document.getElementById('semaforo-icon').className = "text-6xl text-gray-400 mb-6 transition-all duration-500";
+            document.getElementById('semaforo-counter').innerText = `Situaciones: 0 / ${situacionesSemaforo.length}`;
+        }
+
+        function mostrarSituacionActual() {
+            const card = document.getElementById('semaforo-card');
+            const counter = document.getElementById('semaforo-counter');
+            const feedback = document.getElementById('semaforo-feedback');
+            const botones = document.getElementById('semaforo-botones');
+            
+            feedback.classList.add('hidden');
+            botones.classList.remove('opacity-50', 'pointer-events-none'); // Reactivamos botones
+
+            if (currentSituacion < situacionesSemaforo.length) {
+                const situacion = situacionesSemaforo[currentSituacion];
+                
+                card.classList.remove('classified');
+                
+                setTimeout(() => {
+                    document.getElementById('semaforo-text').innerText = situacion.text;
+                    // Color neutro al icono para no dar pistas
+                    document.getElementById('semaforo-icon').innerHTML = `<i class="fa-solid ${situacion.icon}"></i>`;
+                    document.getElementById('semaforo-icon').className = "text-6xl text-primary mb-6 transition-all duration-500";
+                    counter.innerText = `Situaciones: ${currentSituacion + 1} / ${situacionesSemaforo.length}`;
+                }, 150);
+
+            } else {
+                document.getElementById('semaforo-text').innerText = "¡Juego completado! Habéis demostrado un gran sentido ético.";
+                document.getElementById('semaforo-icon').innerHTML = `<i class="fa-solid fa-trophy text-yellow-400 text-8xl"></i>`;
+                botones.classList.add('hidden');
+                counter.innerText = `Completado`;
+            }
+        }
+
+        function clasificarSemaforo(colorVotado) {
+            if (currentSituacion >= situacionesSemaforo.length || currentSituacion === -1) return;
+
+            const situacion = situacionesSemaforo[currentSituacion];
+            const esCorrecto = situacion.respuesta === colorVotado;
+            
+            // 1. Desactivar botones para que no voten dos veces
+            document.getElementById('semaforo-botones').classList.add('opacity-50', 'pointer-events-none');
+            
+            // 2. Cambiar el color del icono central a la respuesta real
+            const iconEl = document.getElementById('semaforo-icon');
+            iconEl.classList.remove('text-primary');
+            if(situacion.respuesta === 'verde') iconEl.classList.add('text-green-500', 'scale-110');
+            if(situacion.respuesta === 'amarillo') iconEl.classList.add('text-yellow-500', 'scale-110');
+            if(situacion.respuesta === 'rojo') iconEl.classList.add('text-red-500', 'scale-110');
+
+            // 3. Preparar el feedback
+            const feedbackBox = document.getElementById('semaforo-feedback');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackText = document.getElementById('feedback-text');
+
+            // Limpiar estilos previos
+            feedbackBox.className = "mt-6 p-6 rounded-xl text-left border-2 animate-[fadeIn_0.5s_ease-out]";
+
+            if (esCorrecto) {
+                feedbackBox.classList.add('bg-green-50', 'border-green-400', 'text-green-900');
+                feedbackTitle.innerHTML = `<i class="fa-solid fa-circle-check text-green-600"></i> ¡La clase ha acertado!`;
+            } else {
+                feedbackBox.classList.add('bg-red-50', 'border-red-400', 'text-red-900');
+                feedbackTitle.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-red-600"></i> ¡Cuidado, pensadlo bien!`;
+            }
+
+            feedbackText.innerText = situacion.explicacion;
+            feedbackBox.classList.remove('hidden');
+        }
+
+        function siguienteSemaforo() {
+            currentSituacion++;
+            mostrarSituacionActual();
+        }
+
+
+        // --- 4. DECÁLOGO TIMER LOGIC ---
+        let groupTimer;
+        let groupTimeLeft = 15 * 60; // 15 minutes in seconds
+
+        function formatGroupTime(seconds) {
+            const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+            const s = (seconds % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function startGroupTimer() {
+            if (groupTimer) clearInterval(groupTimer);
+            groupTimer = setInterval(() => {
+                if (groupTimeLeft > 0) {
+                    groupTimeLeft--;
+                    document.getElementById('decalogo-time').innerText = formatGroupTime(groupTimeLeft);
+                    
+                    if(groupTimeLeft < 60) {
+                        document.getElementById('decalogo-time').classList.add("text-red-400");
+                    }
+                } else {
+                    clearInterval(groupTimer);
+                    document.getElementById('decalogo-time').innerText = "¡TIEMPO!";
+                }
+            }, 1000);
+        }
+
+        function pauseGroupTimer() {
+            clearInterval(groupTimer);
+        }
+
+        function resetGroupTimer() {
+            clearInterval(groupTimer);
+            groupTimeLeft = 15 * 60;
+            document.getElementById('decalogo-time').innerText = formatGroupTime(groupTimeLeft);
+            document.getElementById('decalogo-time').classList.remove("text-red-400");
+        }
+
+    </script>
+</body>
+</html>
